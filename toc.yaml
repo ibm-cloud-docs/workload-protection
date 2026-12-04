@@ -120,17 +120,6 @@ toc:
       - topicgroup:
           label: Troubleshooting
           topics:
-          - troubleshoot-01.md
-          - ts-agent-install.md
-          - ts-agent-powervs.md
-          - ts-agent-windows.md
-          - ts-cbr.md
-          - ts-compliance-results.md
-          - ts-cdr.md
-          - ts-dashboard-loading.md
-          - ts-integration-errors.md
-          - ts-inventory-missing.md
-          - ts-report-failures.md
           - topicgroup:
               label: Troubleshooting near real-time CSPM
               topics:
@@ -142,5 +131,16 @@ toc:
                 navtitle: Object Storage destination creation fails with s2s_auth_invalid
               - topic: ts-rt-cspm-atracker-target-auth.md
                 navtitle: Activity Tracker target creation fails with an authorization error
+          - troubleshoot-01.md
+          - ts-agent-install.md
+          - ts-agent-powervs.md
+          - ts-agent-windows.md
+          - ts-cbr.md
+          - ts-compliance-results.md
+          - ts-cdr.md
+          - ts-dashboard-loading.md
+          - ts-integration-errors.md
+          - ts-inventory-missing.md
+          - ts-report-failures.md
           - ts-vulnerabilities-missing.md
       - faqs.md
