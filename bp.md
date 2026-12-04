@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-04"
 
 keywords: IBM Cloud best practices, cloud security, CSPM, compliance, Sysdig Secure, workload protection
 
@@ -30,7 +30,8 @@ Enable CSPM to gain visibility into your cloud security posture across all your 
 
 By default, CSPM is enabled when you create a new {{site.data.keyword.sysdigsecure_short}} instance. Keep CSPM enabled to automatically scan your {{site.data.keyword.cloud_notm}} account and resources for compliance. If you disable CSPM before creating the instance, [you can set up the connection manually later](/docs/workload-protection?topic=workload-protection-cspm-tutorial-enterprise#connect-appconfig).
 
-
+By default, CSPM scans run on a scheduled cycle. Near real-time CSPM reduces the gap between a resource change and its compliance finding by routing configuration-change events to {{site.data.keyword.sysdigsecure_short}} within minutes. This is especially useful in environments with frequent infrastructure changes, where waiting for the next scheduled scan could leave misconfigurations undetected longer than acceptable. For more information, see [Enabling near real-time CSPM](/docs/workload-protection?topic=workload-protection-tutorial-enable-rt-cspm-v2).
+{: tip}
 
 ### Use built-in compliance frameworks
 {: #bp-cspm-frameworks}

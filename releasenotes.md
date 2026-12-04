@@ -2,7 +2,7 @@
 
 copyright:
   years:  2023, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-12-04"
 
 keywords: release notes, IBM Cloud, workload protection updates, cloud security, Sysdig Secure enhancements
 
@@ -20,6 +20,16 @@ content-type: release-note
 Stay up-to-date with the latest updates and enhancements to {{site.data.keyword.sysdigsecure_full_notm}}, including new features, improvements, and security fixes.
 {: shortdesc}
 
+## December 2026
+{: #workload-protection-dec26}
+
+## 4 December 2026
+{: #workload-protection-dec426}
+{: release-note}
+
+Near real-time cloud security posture management (CSPM) is now available
+:   Near real-time CSPM reduces the gap between a resource change and its compliance finding by routing configuration-change events to {{site.data.keyword.sysdigsecure_short}} within minutes, rather than waiting for the next scheduled scan cycle. For more information, see [Enabling near real-time CSPM](/docs/workload-protection?topic=workload-protection-tutorial-enable-rt-cspm-v2).
+
 ## October 2026
 {: #workload-protection-oct26}
 
@@ -29,8 +39,6 @@ Stay up-to-date with the latest updates and enhancements to {{site.data.keyword.
 
 {{site.data.keyword.cloud_notm}} Framework for Financial Services v2.0
 :   {{site.data.keyword.sysdigsecure_short}} now includes a new posture policy to continuously track compliance of the {{site.data.keyword.cloud_notm}} Framework for Financial Services v2.0.
-
-
 
 
 
@@ -59,7 +67,7 @@ Supply Chain Findings for license and end-of-life risk (Technical Preview)
 {: release-note}
 
 Zones v2 API is now available; v1 Zones APIs are deprecated
-:   {{site.data.keyword.sysdigsecure_short}} introduces a new Zones v2 API for grouping resources into Zones with structured filter expressions. As of September 2026, the v1 Zones APIs are deprecated and will be removed by March 31, 2027. For more information, see the [Zones API reference](/docs/apis/workload-protection#list-platform-zones). The Terraform provider is updated to use the v2 API through the [`sysdig_secure_zone`](https://registry.terraform.io/providers/sysdiglabs/sysdig/latest/docs/resources/secure_zone){: external} resource. 
+:   {{site.data.keyword.sysdigsecure_short}} introduces a new Zones v2 API for grouping resources into Zones with structured filter expressions. As of September 2026, the v1 Zones APIs are deprecated and will be removed by March 31, 2027. For more information, see the [Zones API reference](/docs/apis/workload-protection#list-platform-zones). The Terraform provider is updated to use the v2 API through the [`sysdig_secure_zone`](https://registry.terraform.io/providers/sysdiglabs/sysdig/latest/docs/resources/secure_zone){: external} resource.
 
 ## 17 September 2026
 {: #workload-protection-sep1726}
