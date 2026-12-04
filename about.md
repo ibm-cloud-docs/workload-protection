@@ -2,7 +2,7 @@
 
 copyright:
   years:  2023, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-04"
 
 keywords: container security, host security, compliance, agent-based protection
 
@@ -28,7 +28,7 @@ subcollection: workload-protection
 Cloud security posture management (CSPM)
 :   Assesses and monitors compliance by validating configurations, resource settings, and identity permissions against frameworks such as the {{site.data.keyword.framework-fs_full}}.
 
-
+:   Near real-time CSPM extends standard CSPM by routing resource configuration-change events to {{site.data.keyword.sysdigsecure_short}} so that compliance findings appear within minutes of a change rather than at the next scheduled scan cycle. This helps you detect and act on misconfigurations faster, reducing the window between a change and its compliance impact. For more information, see [Enabling near real-time CSPM](/docs/workload-protection?topic=workload-protection-tutorial-enable-rt-cspm-v2).
 
 Cloud workload protection platform (CWPP) with agent-based protection
 :   Extends protection into your workloads by using agents to detect vulnerabilities, monitor activity, and respond to threats during runtime.

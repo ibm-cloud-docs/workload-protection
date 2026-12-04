@@ -20,7 +20,15 @@ content-type: release-note
 Stay up-to-date with the latest updates and enhancements to {{site.data.keyword.sysdigsecure_full_notm}}, including new features, improvements, and security fixes.
 {: shortdesc}
 
+## December 2026
+{: #workload-protection-dec26}
 
+## 4 December 2026
+{: #workload-protection-dec426}
+{: release-note}
+
+Near real-time cloud security posture management (CSPM) is now available
+:   Near real-time CSPM reduces the gap between a resource change and its compliance finding by routing configuration-change events to {{site.data.keyword.sysdigsecure_short}} within minutes, rather than waiting for the next scheduled scan cycle. For more information, see [Enabling near real-time CSPM](/docs/workload-protection?topic=workload-protection-tutorial-enable-rt-cspm-v2).
 
 ## October 2026
 {: #workload-protection-oct26}

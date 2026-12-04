@@ -31,6 +31,8 @@ toc:
       topics:
       - topic: cspm-tutorial-enterprise.md
         navtitle: Enabling cloud compliance for enterpises
+      - topic: cli-tutorial-rt-cspm.md
+        navtitle: Enabling near real-time compliance
   - navgroup:
       id: howto
       topics:
@@ -129,5 +131,16 @@ toc:
           - ts-integration-errors.md
           - ts-inventory-missing.md
           - ts-report-failures.md
+          - topicgroup:
+              label: Troubleshooting near real-time CSPM
+              topics:
+              - topic: ts-rt-cspm-no-cos-objects.md
+                navtitle: No objects in the bucket after a resource change
+              - topic: ts-rt-cspm-no-findings.md
+                navtitle: No findings after objects appear in the bucket
+              - topic: ts-rt-cspm-s2s-auth-invalid.md
+                navtitle: Object Storage destination creation fails with s2s_auth_invalid
+              - topic: ts-rt-cspm-atracker-target-auth.md
+                navtitle: Activity Tracker target creation fails with an authorization error
           - ts-vulnerabilities-missing.md
       - faqs.md
