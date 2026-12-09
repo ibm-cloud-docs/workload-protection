@@ -2,7 +2,7 @@
 
 copyright:
   years:  2024, 2026
-lastupdated: "2026-12-04"
+lastupdated: "2026-12-09"
 
 keywords:
 
@@ -26,6 +26,8 @@ To learn more about CSPM and how it works, go to [About {{site.data.keyword.sysd
 CSPM for {{site.data.keyword.sysdigsecure_short}} depends on {{site.data.keyword.appconfig_short}}, which collects configuration details from your {{site.data.keyword.cloud_notm}} resources. The [configuration aggregator feature](/docs/app-configuration?topic=app-configuration-ac-configuration-aggregator) in {{site.data.keyword.appconfig_short}} is included at no charge as part of the Lite plan. The integration uses [IAM trusted profiles](/docs/iam?topic=iam-create-trusted-profile&interface=ui) to manage permissions securely.
 
 You can enable CSPM for individual {{site.data.keyword.cloud_notm}} accounts or for your entire enterprise. For enterprise-level compliance scanning, see [Enabling cloud compliance for enterprises](/docs/workload-protection?topic=workload-protection-cspm-tutorial-enterprise).
+
+To receive compliance findings within minutes of a resource change instead of at the next scheduled scan, you can add near real-time CSPM after you enable CSPM. Default CSPM, which scans periodically, requires only the Lite plan for {{site.data.keyword.appconfig_short}}. Near real-time CSPM requires the Enterprise or Standard plan for {{site.data.keyword.appconfig_short}}. For more information, see [Enabling near real-time cloud security posture management (CSPM)](/docs/workload-protection?topic=workload-protection-tutorial-enable-rt-cspm-v2).
 
 CSPM is enabled by default when you create an instance of {{site.data.keyword.sysdigsecure_short}}. However, if you decide to disable it, you can enable it at any time by completing the following steps. For more information on creating an instance of {{site.data.keyword.sysdigsecure_short}} with CSPM enabled, see [Getting started](/docs/workload-protection?topic=workload-protection-getting-started&interface=ui#setup).
 {: tip}
