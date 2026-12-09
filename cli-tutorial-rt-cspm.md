@@ -2,7 +2,7 @@
 
 copyright:
    years: 2026
-lastupdated: "2026-12-04"
+lastupdated: "2026-12-09"
 
 keywords: real-time CSPM, RT CSPM, workload protection, app configuration, event notifications, activity tracker, atracker, tutorial
 
@@ -50,7 +50,7 @@ The following is the event flow that this tutorial configures:
 Before you start, make sure that you have the following resources and access in place:
 
 - An existing {{site.data.keyword.sysdigsecure_full_notm}} instance with CSPM enabled and linked to an {{site.data.keyword.appconfig_short}} instance. If you need to set this up first, see [Getting started with {{site.data.keyword.sysdigsecure_short}}](/docs/workload-protection?topic=workload-protection-getting-started).
-- An existing {{site.data.keyword.appconfig_short}} instance with the Enterprise plan. The configuration aggregator feature that near real-time CSPM requires is only available on the Enterprise plan.
+- An existing {{site.data.keyword.appconfig_short}} instance with the Enterprise or Standard plan. The configuration aggregator feature that near real-time CSPM requires is only available on the Enterprise or Standard plan.
 - An {{site.data.keyword.en_short}} instance with the Standard plan in the same region as your {{site.data.keyword.appconfig_short}} instance.
 - A {{site.data.keyword.cos_full_notm}} instance with a bucket to store the {{site.data.keyword.en_short}} notification archive.
 - The {{site.data.keyword.cloud_notm}} CLI with the following plug-ins installed:
