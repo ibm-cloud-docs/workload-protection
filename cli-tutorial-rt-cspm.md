@@ -2,7 +2,7 @@
 
 copyright:
    years: 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-10"
 
 keywords: real-time CSPM, RT CSPM, workload protection, app configuration, event notifications, activity tracker, atracker, tutorial
 
@@ -23,7 +23,7 @@ completion-time: 60m
 {: toc-services="workload-protection, app-configuration, event-notifications, atracker, cloud-object-storage, codeengine"}
 {: toc-completion-time="60m"}
 
-Near real-time cloud security posture management (CSPM) extends standard CSPM by routing resource configuration-change events through {{site.data.keyword.appconfig_full}} and {{site.data.keyword.en_full}} to {{site.data.keyword.sysdigsecure_full_notm}}, so that compliance findings appear within minutes of a change rather than at the next scheduled scan cycle. In this tutorial, learn how to add near real-time CSPM to an existing {{site.data.keyword.sysdigsecure_short}} instance that already has CSPM enabled.
+Near real-time cloud security posture management (CSPM) extends standard CSPM by routing resource configuration-change events through {{site.data.keyword.appconfig_full}} and {{site.data.keyword.en_full}} to {{site.data.keyword.sysdigsecure_full_notm}}. This routing enables compliance findings to appear within minutes of a change rather than at the next scheduled scan cycle. In this tutorial, learn how to add near real-time CSPM to an existing {{site.data.keyword.sysdigsecure_short}} instance that already has CSPM enabled.
 {: shortdesc}
 
 ## Objectives
@@ -36,7 +36,7 @@ Near real-time cloud security posture management (CSPM) extends standard CSPM by
 - Configure {{site.data.keyword.sysdigsecure_short}} to ingest log events from the {{site.data.keyword.cos_short}} bucket.
 - Verify the end-to-end event flow.
 
-The following is the event flow that this tutorial configures:
+This tutorial configures the following event flow:
 
 1. A resource change in the account generates an {{site.data.keyword.atracker_short}} event.
 1. {{site.data.keyword.atracker_short}} forwards the event to {{site.data.keyword.appconfig_short}} through a dedicated `app_config` target and route.
@@ -105,7 +105,7 @@ Log in to {{site.data.keyword.cloud_notm}} and export shell variables for the se
    ```
    {: pre}
 
-1. Export your {{site.data.keyword.appconfig_short}} instance details. You can find the CRN and GUID on the [Resource list](/resources){: external} by clicking on the instance's row, or by running `ibmcloud resource service-instance APP_CONFIG_INSTANCE_NAME --output json`.
+1. Export your {{site.data.keyword.appconfig_short}} instance details. You can find the CRN and GUID on the [Resource list](/resources){: external} by clicking the instance's row, or by running `ibmcloud resource service-instance APP_CONFIG_INSTANCE_NAME --output json`.
 
    ```sh
    export APP_CONFIG_CRN="crn:v1:bluemix:public:apprapp:REGION::a/ACCOUNT_ID:INSTANCE_GUID::"
@@ -240,7 +240,7 @@ Create the {{site.data.keyword.atracker_short}} targets and routes that deliver 
 {: #cli-rt-cspm-appconfig-en-integration}
 {: step}
 
-Register your {{site.data.keyword.en_short}} instance as an outbound integration in {{site.data.keyword.appconfig_short}}. This enables {{site.data.keyword.appconfig_short}} to emit a notification to {{site.data.keyword.en_short}} whenever the config aggregator detects a resource change.
+Register your {{site.data.keyword.en_short}} instance as an outbound integration in {{site.data.keyword.appconfig_short}}. This integration enables {{site.data.keyword.appconfig_short}} to emit a notification to {{site.data.keyword.en_short}} whenever the config aggregator detects a resource change.
 
 Before you connect the two services, create an S2S authorization policy that grants {{site.data.keyword.appconfig_short}} the Event Source Manager role on {{site.data.keyword.en_short}}.
 
@@ -281,7 +281,7 @@ ibmcloud iam authorization-policy-create event-notifications cloud-object-storag
 ```
 {: pre}
 
-Wait at least 90 seconds after creating this policy before proceeding to create the {{site.data.keyword.cos_short}} destination. Creating the destination before the policy propagates causes the creation to fail with an `s2s_auth_invalid` error.
+Wait at least 90 seconds after you create this policy before you proceed to create the {{site.data.keyword.cos_short}} destination. Creating the destination before the policy propagates causes the creation to fail with an `s2s_auth_invalid` error.
 {: important}
 
 ## Create the {{site.data.keyword.en_short}} topic, destination, and subscription
@@ -341,7 +341,7 @@ Create an {{site.data.keyword.en_short}} topic that filters for {{site.data.keyw
 {: #cli-rt-cspm-codeengine}
 {: step}
 
-{{site.data.keyword.en_short}} archives notification payloads to {{site.data.keyword.cos_short}}, but nothing forwards them to {{site.data.keyword.sysdigsecure_short}} automatically. A {{site.data.keyword.codeengineshort}} app subscribes to {{site.data.keyword.cos_short}} bucket write events and forwards each new file to {{site.data.keyword.sysdigsecure_short}} for posture reconciliation. This step sets up the app and the IAM objects it needs.
+{{site.data.keyword.en_short}} archives notification payloads to {{site.data.keyword.cos_short}}, but nothing forwards them to {{site.data.keyword.sysdigsecure_short}} automatically. A {{site.data.keyword.codeengineshort}} app subscribes to {{site.data.keyword.cos_short}} bucket write events and forwards each new file to {{site.data.keyword.sysdigsecure_short}} for posture reconciliation. This step sets up the app and the IAM objects that it needs.
 
 ### Create a service ID and API key
 {: #cli-rt-cspm-service-id}
@@ -535,7 +535,7 @@ Grant {{site.data.keyword.codeengineshort}} permission to manage notifications o
 {: #cli-rt-cspm-wp-ingestion}
 {: step}
 
-Configure {{site.data.keyword.sysdigsecure_short}} to ingest log events from the {{site.data.keyword.cos_short}} bucket. This tells {{site.data.keyword.sysdigsecure_short}} where to look for new event files and which trusted profile and service ID to use for authentication.
+Configure {{site.data.keyword.sysdigsecure_short}} to ingest log events from the {{site.data.keyword.cos_short}} bucket. This configuration tells {{site.data.keyword.sysdigsecure_short}} where to look for new event files and which trusted profile and service ID to use for authentication.
 
 ```sh
 ibmcloud resource service-instance-update "${WP_INSTANCE_NAME}" \
@@ -583,7 +583,7 @@ Confirm that the end-to-end pipeline is active by triggering a resource configur
    ```
    {: pre}
 
-   You should see a new object in the bucket. {{site.data.keyword.en_short}} stores the archived notifications with a prefix that has the same name as the {{site.data.keyword.cos_short}} destination that you created earlier, `rt-cspm-cos-destination`.
+   A new object appears in the bucket. {{site.data.keyword.en_short}} stores the archived notifications with a prefix that has the same name as the {{site.data.keyword.cos_short}} destination that you created earlier, `rt-cspm-cos-destination`.
 
    If no object appears after 5 minutes, verify that all three S2S authorization policies exist by running `ibmcloud iam authorization-policies`, and confirm that the {{site.data.keyword.en_short}} topic filter is `$.com.ibm.cloud.apprapp.config_aggregator.*`.
 

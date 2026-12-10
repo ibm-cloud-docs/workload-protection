@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-10"
 
 keywords: cloud detection and response, CDR, IBM Cloud audit logs, threat detection, suspicious activity, workload protection
 
@@ -21,11 +21,11 @@ Enable cloud detection and response for {{site.data.keyword.cloud_notm}} to inve
 The {{site.data.keyword.sysdigsecure_short}} detection and response module supports {{site.data.keyword.cloud_notm}}, multi-cloud environments (Amazon Web Services, Azure and Google Cloud), inside hosts, virtual machines (VSIs for VPC, VMware, PowerVS and IBM Z with Linux), Kubernetes, and OpenShift.
 {: note}
 
-CDR monitors cloud workloads and activity in real time, detects threats using curated rules and behavioral techniques to identify a broad range of attacks such as privilege escalation and lateral movement.
+CDR monitors cloud workloads and activity in real time, detects threats by using curated rules and behavioral techniques to identify a broad range of attacks such as privilege escalation and lateral movement.
 
 With CDR, organizations can detect and respond to threats faster, reducing the impact of security incidents and minimizing downtime.
 
-After you complete the enablement of detection and response for your {{site.data.keyword.cloud_notm}} account, see [Creating {{site.data.keyword.cloud_notm}} Threat Detection policy](/docs/workload-protection?topic=workload-protection-cdr-about#cdr-policy) to define the detections you want for you environment.
+After you complete the enablement of detection and response for your {{site.data.keyword.cloud_notm}} account, see [Creating {{site.data.keyword.cloud_notm}} Threat Detection policy](/docs/workload-protection?topic=workload-protection-cdr-about#cdr-policy) to define the detections you want for your environment.
 
 ## {{site.data.keyword.cloud_notm}} Detection and Response Architecture
 {: #cdr-architecture}
@@ -34,27 +34,28 @@ After you complete the enablement of detection and response for your {{site.data
 
 The CDR integration for {{site.data.keyword.cloud_notm}} uses the following data flow:
 
-1. Users and applications generate audit events with the actions in the {{site.data.keyword.cloud_notm}} account. All creation, removals or updates are recorded and tracked.
+1. Users and applications generate audit events with the actions in the {{site.data.keyword.cloud_notm}} account. All creation, removals, or updates are recorded and tracked.
 
-2. **{{site.data.keyword.atracker_short}}** captures audit events generated across your {{site.data.keyword.cloud_notm}} account and routes them to a {{site.data.keyword.cos_full_notm}} bucket through a configured target and route.
+2. **{{site.data.keyword.atracker_short}}** captures audit events that are generated across your {{site.data.keyword.cloud_notm}} account and routes them to a {{site.data.keyword.cos_full_notm}} bucket through a configured target and route.
 
 3. **{{site.data.keyword.cos_full_notm}}** stores the auditing events from {{site.data.keyword.atracker_short}}. A {{site.data.keyword.cos_full_notm}} event subscription monitors the bucket and triggers a {{site.data.keyword.codeengineshort}} application each time a new event file is written.
 
-4. **{{site.data.keyword.codeengineshort}}** runs the CDR notification application, which reads the event files from the {{site.data.keyword.cos_short}} bucket using a trusted profile for authentication, and forwards the events to the {{site.data.keyword.sysdigsecure_short}} ingestion endpoint.
+4. **{{site.data.keyword.codeengineshort}}** runs the CDR notification application, which reads the event files from the {{site.data.keyword.cos_short}} bucket by using a trusted profile for authentication, and forwards the events to the {{site.data.keyword.sysdigsecure_short}} ingestion endpoint.
 
 5. **{{site.data.keyword.sysdigsecure_short}}** receives and analyzes the forwarded events in near real-time, applying detection rules to identify threats such as privilege escalation, lateral movement, and suspicious API activity.
 
-The connection between components is secured using two IAM objects: a trusted profile, which grants the {{site.data.keyword.sysdigsecure_short}} instance identity access to read from the {{site.data.keyword.cos_short}} bucket; and a **Service ID** with an API key, which authenticates the {{site.data.keyword.codeengineshort}} application when forwarding events to the {{site.data.keyword.sysdigsecure_short}} ingestion endpoint.
+The connection between components is secured by using two IAM objects: a trusted profile, which grants the {{site.data.keyword.sysdigsecure_short}} instance identity access to read from the {{site.data.keyword.cos_short}} bucket; and a **Service ID** with an API key. Both authenticates the {{site.data.keyword.codeengineshort}} application when forwarding events to the {{site.data.keyword.sysdigsecure_short}} ingestion endpoint.
 {: note}
 
 ## Prerequisites
 {: #cdr-prereqs}
 
-Before you begin, ensure the following services and permissions are available in your {{site.data.keyword.cloud_notm}} account.
+Before you begin, ensure that the following services and permissions are available in your {{site.data.keyword.cloud_notm}} account.
 
-- An existing {{site.data.keyword.sysdigsecure_short}} instance and its CRN. It will be referenced later as `WORKLOAD_PROTECTION_INSTANCE_CRN`. For more information, see [Setting up {{site.data.keyword.sysdigsecure_short}}](/docs/workload-protection?topic=workload-protection-getting-started#setup).
-- Your {{site.data.keyword.sysdigsecure_short}} must have CSPM enabled for your {{site.data.keyword.cloud_notm}} account. For more information, see [Implementing CSPM for {{site.data.keyword.cloud_notm}}](/docs/workload-protection?topic=workload-protection-cspm-implement)
+- An existing {{site.data.keyword.sysdigsecure_short}} instance and its CRN. It is referenced later as `WORKLOAD_PROTECTION_INSTANCE_CRN`. For more information, see [Setting up {{site.data.keyword.sysdigsecure_short}}](/docs/workload-protection?topic=workload-protection-getting-started#setup).
+- CSPM is enabled in your {{site.data.keyword.sysdigsecure_short}} instance for your {{site.data.keyword.cloud_notm}} account. For more information, see [Implementing CSPM for {{site.data.keyword.cloud_notm}}](/docs/workload-protection?topic=workload-protection-cspm-implement).
 - Permissions to manage the following services in your {{site.data.keyword.cloud_notm}} account:
+
    - **{{site.data.keyword.atracker_short}}**: Editor or Administrator platform role.
    - **{{site.data.keyword.cos_full_notm}}**: Manager service role on the instance.
    - **IAM Identity** (account management): Administrator role to [create Service IDs, API keys, and Trusted Profiles](/docs/iam?topic=iam-create-trusted-profile&interface=ui#tp-roles-reqs).
@@ -71,14 +72,15 @@ The workflow sends auditing events from {{site.data.keyword.atracker_short}} to 
 ### Configure a {{site.data.keyword.cos_full_notm}} target
 {: #configure-cos}
 
-{{site.data.keyword.cos_full_notm}} is used as target for {{site.data.keyword.atracker_short}} events. Those events will be later collected by {{site.data.keyword.sysdigsecure_short}} to analyze potential suspicious activity.
+{{site.data.keyword.cos_full_notm}} is used as target for {{site.data.keyword.atracker_short}} events. Those events are later collected by {{site.data.keyword.sysdigsecure_short}} to analyze potential suspicious activity.
 
 Follow the instructions for [Configuring a Cloud Object Storage target](/docs/atracker?topic=atracker-getting-started-target-cos).
 
-After configuring the target, save the following values that will be used in later steps:
-- The {{site.data.keyword.cos_short}} **instance name**. It will be referenced as `YOUR_COS_INSTANCE_NAME`.
-- The {{site.data.keyword.cos_short}} **bucket name**. It will be referenced as `COS_BUCKET_NAME`.
-- The {{site.data.keyword.cos_short}} **bucket region**. It will be referenced as `COS_BUCKET_REGION`.
+After configuring the target, save the following values that are used in later steps:
+
+- The {{site.data.keyword.cos_short}} **instance name**. It is referenced as `YOUR_COS_INSTANCE_NAME`.
+- The {{site.data.keyword.cos_short}} **bucket name**. It is referenced as `COS_BUCKET_NAME`.
+- The {{site.data.keyword.cos_short}} **bucket region**. It is referenced as `COS_BUCKET_REGION`.
 
    When you configure the {{site.data.keyword.atracker_short}} route, [ensure that the route rule includes the `global` location in addition to your deployment region](/docs/iam?topic=iam-at_events_iam#at-viewing-iam). IAM events such as account settings changes, MFA modifications, policy deletions, and context-based restriction changes are generated as global events and are not routed unless `global` is explicitly included.
 
@@ -100,7 +102,7 @@ ibmcloud iam service-api-key-create send-cdr-events-key send-cdr-events-id --des
 ```
 {: pre}
 
-Save the generated API key and the Service ID identifier (the `ServiceId-xxx` value returned by the first command). Both will be used in the following steps.
+Save the generated API key and the Service ID identifier (the `ServiceId-xxx` value that is returned by the first command). Both are used in the following steps.
 {: note}
 
 Grant the Service ID Reader access to the {{site.data.keyword.registrylong}} so that {{site.data.keyword.codeengineshort}} can pull the CDR application image:
@@ -160,7 +162,7 @@ ibmcloud ce project create --name CODE_ENGINE_PROJECT
 ```
 {: pre}
 
-Create the Secret for the application (it will be used as variable). Replace `YOUR_API_KEY` with the key generated in the previous step:
+Create the Secret for the application (it is used as variable). Replace `YOUR_API_KEY` with the key generated in the previous step:
 
 ```sh
 ibmcloud ce secret create --name cdr-secrets --from-literal API_KEY=YOUR_API_KEY
@@ -201,7 +203,7 @@ ibmcloud ce application create \
 ```
 {: pre}
 
-The following table describes the key parameters used in the command:
+The following table describes the key parameters that are used in the command:
 
 | Parameter | Description |
 |-----------|-------------|
@@ -211,8 +213,8 @@ The following table describes the key parameters used in the command:
 | `--max-scale` | Maximum number of instances the app can scale up to under load. |
 | `--cpu` / `--memory` | Compute resources allocated per instance. |
 | `--request-timeout` | Maximum time in seconds the app has to process an incoming request before it times out. |
-| `TARGET_ACCOUNT_ID` | The {{site.data.keyword.cloud_notm}} account ID whose auditing events are being forwarded via {{site.data.keyword.atracker_short}}. |
-| `TRUSTED_PROFILE_ID` | The trusted trofile ID created in step 3, used by the app to authenticate against {{site.data.keyword.cos_short}} without long-lived credentials. |
+| `TARGET_ACCOUNT_ID` | The {{site.data.keyword.cloud_notm}} account ID whose auditing events are being forwarded through{{site.data.keyword.atracker_short}}. |
+| `TRUSTED_PROFILE_ID` | The trusted profile ID created in step 3, used by the app to authenticate against {{site.data.keyword.cos_short}} without long-lived credentials. |
 | `FORWARD_URL` | The {{site.data.keyword.sysdigsecure_short}} ingestion endpoint URL, including the Service ID as the identity token. |
 | `--env-from-secret cdr-secrets` | Injects the Service ID API key into the app as an environment variable from the {{site.data.keyword.codeengineshort}} secret created in step 4. |
 | `--registry-secret icr-secret` | Registry credentials allowing {{site.data.keyword.codeengineshort}} to pull the application image from {{site.data.keyword.registrylong_notm}}. |
@@ -632,14 +634,14 @@ Copy the following content and paste it under `Custom Rules` under Policies > De
 These rules are examples for detecting suspicious activity and poor security hygiene targeting {{site.data.keyword.iamshort}}.
 {: note}
 
-Find all the rule references and details in [Reference Library for {{site.data.keyword.cloud_notm}} CDR Threat Detection Rules](/docs/workload-protection?topic=workload-protection-cdr-rules-reference)
+Find all the rule references and details in the [Reference Library for {{site.data.keyword.cloud_notm}} CDR Threat Detection Rules](/docs/workload-protection?topic=workload-protection-cdr-rules-reference)
 
 ### Create and enable the threat detection policy
 {: #Create-detection-policy}
 
 Go to **Policies** > **Detection & Response Policies** > **Runtime Policies** and click on `Add Policy`. Select the `IBM Activity Tracker` policy.
 
-Choose the rules you want to use by clicking on `Managed & Import` under Policy Rules.
+Choose the rules that you want to use by clicking `Managed & Import` under Policy Rules.
 
 Define Actions to be taken if the policy rules are breached, such as Notify an email or Slack channel. The notification channel needs to be created before this step.
 
