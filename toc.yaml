@@ -143,4 +143,10 @@ toc:
           - ts-inventory-missing.md
           - ts-report-failures.md
           - ts-vulnerabilities-missing.md
-      - faqs.md
+      - topicgroup:
+          label: FAQs
+          topics:
+          - topic: faqs.md
+            navtitle: FAQ for Workload Protection
+          - topic: faqs-cbr-mfa.md
+            navtitle: FAQ for CBR and MFA

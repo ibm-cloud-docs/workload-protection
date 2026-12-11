@@ -2,9 +2,9 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-11"
 
-keywords: IBM Cloud workload protection FAQ, security FAQ, CSPM, agent installation, compliance, pricing
+keywords: IBM Cloud workload protection FAQ, security FAQ, CSPM, agent installation, compliance, pricing, context-based restrictions, CBR
 
 subcollection: workload-protection
 

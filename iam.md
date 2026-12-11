@@ -2,7 +2,7 @@
 
 copyright:
   years:  2023, 2026
-lastupdated: "2026-07-01"
+lastupdated: "2026-12-10"
 
 keywords:
 
@@ -27,7 +27,7 @@ To organize a set of users and service IDs into a single entity that makes it ea
 ## Managing access by using access groups
 {: #iam_groups}
 
-To manage access groups, you must be the account owner, administrator, or editor on all Identity and Access-enabled services in the account, or the assigned administrator or editor for the IAM Access Groups Service.
+To manage access groups, you must be the account owner, administrator, or editor on all Identity and Access-enabled services in the account. You can also be the assigned administrator or editor for the IAM Access Groups Service.
 {: note}
 
 Use the following actions to manage IAM access groups in the {{site.data.keyword.cloud_notm}}:
@@ -38,7 +38,7 @@ Use the following actions to manage IAM access groups in the {{site.data.keyword
 ## Managing access by assigning policies directly to users
 {: #iam_users}
 
-To manage access or assign new access to users by using IAM policies, you must be the account owner, administrator on all services in the account, or an administrator for the particular service or service instance.
+To manage access or assign new access to users by using IAM policies, you must be the account owner, administrator on all services in the account. You can also be an administrator for the particular service or service instance.
 
 Use the following actions to manage IAM policies in the {{site.data.keyword.cloud_notm}}:
 
