@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-11"
 
 keywords: posture controls, control parameters, compliance, configuration
 
@@ -702,3 +702,8 @@ The default effect indicates the posture behavior when the default value is set.
 | 203 | Check whether Key Protect Single Tenant can be accessed only through a private endpoint (Context-based restrictions or service) | P11 | SC-7(4)(a) | — | — | No effect |
 | 204 | Check whether Security Groups for VPC contains no outbound rules in security groups that specify destination IP 8.8.8.8/32 to DNS port | P11 | AC-4, SC-7(10)(a), CM-7(b) | Number | 0 | No effect |
 {: caption="Default parameter behavior for controls" caption-side="bottom"}
+
+## Appendix B: Context-based restrictions (CBR) and MFA
+{: #appendix-cspm-cbr-mfa}
+
+CBR controls read the `endpoints_restricted` value that {{site.data.keyword.appconfig_short}} reports for a resource, and then compare the allowed IP addresses in the rule with your parameter. MFA is one of the conditions behind that value. For answers to common questions, such as why a CBR control fails, which CBR configurations pass, and what to enter in the parameter, see [FAQ for CBR and MFA controls in {{site.data.keyword.sysdigsecure_short}}](/docs/workload-protection?topic=workload-protection-faq-cbr-mfa).

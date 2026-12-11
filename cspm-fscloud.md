@@ -2,7 +2,7 @@
 
 copyright:
   years:  2023, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-11"
 
 keywords: IBM Cloud Framework for Financial Services, financial services policy, change log, posture controls, workload protection
 
@@ -21,6 +21,40 @@ Review the change log for the {{site.data.keyword.cloud_notm}} Framework for Fin
 The change log lists changes that were made, ordered by the version number.
 
 When controls are edited, removed from, or added to this policy in a way that is not compatible with the current version, a new minor version is released. To take advantage of the changes in a new version, [link the new policy to your zone](https://docs.sysdig.com/en/sysdig-secure/manage_posture_policies/#link-the-policy-to-a-zone){: external}.
+
+## Version 2.0 v3.0
+{: #version-2-v3}
+
+The following changes were made to the {{site.data.keyword.cloud_notm}} Framework for Financial Services 2.0 v3.0 policy compared to the {{site.data.keyword.cloud_notm}} Framework for Financial Services 2.0 v2.0 policy.
+
+### Added posture controls
+{: #version-2-v3-added}
+
+The following {{site.data.keyword.cloud_notm}} posture controls were added to the policy.
+
+| Posture control | Associated requirement(s) | Action |
+|---|---|---|
+| HTTPS listeners of VPC Application Load Balancers use Secrets Manager certificates | SC-8, SC-8(1) | Use a {{site.data.keyword.secrets-manager_short}} certificate on every HTTPS listener of a VPC Application Load Balancer. |
+| VPC security groups and VPC network ACLs don't allow inbound traffic from 0.0.0.0/0 to restricted ports (parameter: restricted ports) | AC-4, SC-7(a), CM-7(b) | Remove the inbound rules that allow 0.0.0.0/0 to a restricted port, or adjust the port list in the control parameter. Ports 22 and 3389 are also checked by the SSH and RDP controls, so one rule can fail more than one control. |
+| Secrets Manager secrets, arbitrary secrets and user credentials are not expired or about to expire (parameter: warning period in days, default 30) | IA-5(f) | Rotate or renew the secret before the warning period, or turn on automatic rotation. Destroyed and deactivated secrets pass. |
+| No public VPC load balancers, except in exempted VPCs (parameter: exempted VPCs, one VPC ID or CRN per entry, empty by default) | AC-4, CM-7(a), SC-7(4)(a), SC-7(5) | Make the public load balancers private, or add their VPC to the exemption list. With an empty list, every public load balancer fails, so fill in the list first. The list applies in every policy that has the control. |
+{: caption="Posture controls added in version 2.0 v3.0 of the {{site.data.keyword.cloud_notm}} Framework for Financial Services policy" caption-side="bottom"}
+
+### Updated posture controls
+{: #version-2-v3-updated}
+
+The associated requirements of the following posture controls were updated with enhanced validation logic. Because these controls are not versioned, the updated controls apply across all policy versions. As a result, evaluation outcomes for existing policies may change. The previous implementation did not adequately handle all supported use cases; the updated logic addresses these gaps and provides more accurate and comprehensive control evaluation.
+
+| Posture control | Associated requirement(s) | Action |
+|---|---|---|
+| KYOK and BYOK encryption (Block Storage, Cloud Object Storage, VSI boot and data volumes, Databases) | The controls now read the key type that {{site.data.keyword.cloud_notm}} reports. A {{site.data.keyword.keymanagementserviceshort}} Dedicated key counts as KYOK: it passes the KYOK controls and no longer passes the BYOK ones, the same as an {{site.data.keyword.hscrypto}} key today. | Nothing, if your keys are already the type the control asks for. If a resource used a {{site.data.keyword.keymanagementserviceshort}} Dedicated key to pass a BYOK control, it now fails that control. |
+| Secrets Manager can be accessed only through a private endpoint (CBR or service) and allowed IPs | The control now reads the private-only setting where {{site.data.keyword.cloud_notm}} reports it. An instance with an enforced CBR rule (`cbr` in the first entry) that is also set to private-only now passes, whatever IP addresses the rule allows. | Nothing. Instances that failed for this reason now pass. |
+| Key Protect can be accessed only through a private endpoint (CBR or service) and allowed IPs (FS 2.0 v2.0 and v3.0) | The IP check was inverted, and every entry after the first was read as one IP. It now works like the other CBR controls: every IP that the CBR rule allows must be in the second entry of the parameter, separated by commas. | If your CBR rule allows IP addresses, put them in the second entry of the parameter (`cbr` first, then the IPs). With `cbr` alone, an instance whose rule allows IPs now fails. |
+| Schematics can be accessed only through a private endpoint (CBR or service) and allowed IPs; Schematics has no wildcards and wide flows in the CBR allow lists | Both controls now evaluate the CBR data of the {{site.data.keyword.bpshort}} instance. Before, they passed every instance without checking it. | The first control works like the other CBR controls with allowed IPs. It passes when {{site.data.keyword.cloud_notm}} reports the endpoints as restricted and every public IP address that the rule allows is in the parameter. With an empty parameter, a rule that allows public IP addresses fails, so list them. Fix any wildcard or wide flow that the second control reports. |
+{: caption="Posture controls updated in version 2.0 v3.0 of the {{site.data.keyword.cloud_notm}} Framework for Financial Services policy" caption-side="bottom"}
+
+The documentation for CBR and MFA controls has been updated to provide greater transparency into the control evaluation process. The revised guidance includes a new FAQ that documents the configurations and scenarios that satisfy the control requirements. These changes are limited to documentation and user-facing messaging; the underlying control logic remains unchanged. Consequently, no evaluation results or compliance outcomes are affected. see [How do context-based restrictions (CBR) and multifactor authentication (MFA) affect control results?](/docs/workload-protection?topic=workload-protection-workload-protection-faq#faq-cbr-mfa).
+{: note}
 
 ## Version 2.0 v2.0
 {: #version-2-v2}
@@ -743,6 +777,54 @@ To migrate to a new policy version, complete the following steps:
 6. After you validate the results, you can optionally remove older policy versions.
 
 You can associate multiple policies with the same zone simultaneously to test and validate a new policy version before you remove the existing policy from the zone. It can take up to 24 hours for the first scan to complete and for the results to become available in the dashboard.
+{: note}
+
+### Effect of control updates on policy versions
+{: #policy-control-updates}
+
+Control requirements and evaluation logic in {{site.data.keyword.sysdigsecure_short}} are shared across all Financial Services policy versions. Any enhancement, correction, or update to the technical requirements or evaluation logic of a control is applied globally and affects both current and previous policy versions. These updates address identified limitations, improve accuracy, or resolve issues in control evaluation.
+{: note}
+
+A control that previously passed can fail after such an update if your environment no longer meets the revised requirements. When this occurs, the remediation guidance for the control explains the failure and describes the corrective actions that you need to take.
+
+### Effort sizing reference
+{: #effort-sizing}
+
+Use the effort sizing in this section to estimate the work that is involved in upgrading to a newer policy version. Policy scans for the current and the newer version can run in parallel, so you can identify and remediate gaps that the updated requirements introduce before you fully transition to the newer policy.
+
+The effort sizing is planning guidance only. Use it as a relative indicator. Actual implementation effort can vary significantly based on factors such as environment size, number of workloads, deployment model, operational processes, existing security posture, and the complexity of the required configuration or architectural changes.
+{: important}
+
+| Effort size | Description |
+|-------------|-------------|
+| Small | Changes are typically limited to documentation updates, configuration adjustments, or minor operational tasks with little to no architectural impact. These updates commonly result from enhancements to existing control requirements or evaluation logic. The remediation guidance for the control is generally sufficient to help you understand and address any newly identified compliance gaps. |
+| Medium | Changes can require updates across multiple services, identity and access management (IAM) configurations, or the implementation of new controls. The remediation guidance provides the initial direction, but you often need to review the relevant product and service documentation to fully implement the required changes. Coordination across teams or service owners might be necessary. |
+| Large | Changes involve significant architectural or operational modifications. Examples include deploying new agents, enabling new platform capabilities, redesigning workload configurations, or introducing new security monitoring components. These updates can require collaboration with infrastructure, platform, and operations teams; testing in non-production environments; change-management approvals; and the development or enhancement of automation to support deployment at scale across large environments. |
+{: caption="Effort sizes for upgrading to a newer Financial Services policy version" caption-side="bottom"}
+
+#### Examples of small changes
+{: #effort-sizing-small}
+
+* Update IAM permissions.
+* Enable an existing service setting.
+* Modify a configuration parameter.
+
+#### Examples of medium changes
+{: #effort-sizing-medium}
+
+* Implement a new security feature across multiple cloud accounts.
+* Update role structures or access models.
+* Onboard additional services to satisfy a new control.
+
+#### Examples of large changes
+{: #effort-sizing-large}
+
+* Deploy a new {{site.data.keyword.sysdigsecure_short}} agent.
+* Roll out runtime protection capabilities across thousands of workloads.
+* Redesign workload deployment processes to meet new policy requirements.
+* Develop deployment automation to scale configuration changes across large environments.
+
+This sizing is a planning aid, not a commitment of actual implementation effort. Perform your own impact assessment based on your environment, operational practices, change-management processes, and workload complexity.
 {: note}
 
 ### General steps for using a new Financial Services policy
