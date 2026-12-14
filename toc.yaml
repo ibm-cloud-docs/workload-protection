@@ -31,7 +31,7 @@ toc:
       topics:
       - topic: cspm-tutorial-enterprise.md
         navtitle: Enabling cloud compliance for enterpises
-      - topic: cli-tutorial-rt-cspm.md
+      - include: ../solution-tutorials/cli-tutorial-rt-cspm.md
         navtitle: Enabling near real-time compliance
   - navgroup:
       id: howto
