@@ -110,9 +110,6 @@ toc:
           topics:
           - using-curl.md
       - errors.md
-      - link:
-          label: Additional documentation
-          href: https://docs.sysdig.com/en/docs/sysdig-secure/
   - navgroup:
       id: help
       topics:

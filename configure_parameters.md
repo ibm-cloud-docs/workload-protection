@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-21"
 
 keywords: posture controls, control parameters, compliance, configuration
 
@@ -30,7 +30,7 @@ To customize parameter values:
 1. In the {{site.data.keyword.cloud_notm}} console, click the **Navigation Menu** icon ![Navigation Menu icon](../icons/icon_hamburger.svg) **> Security > Compliance** then select your instance of {{site.data.keyword.sysdigsecure_short}}.
 1. Click **Open dashboard**.
 
-From there, you can access your policies and posture controls. For more information, see [Navigate Posture Controls List](https://docs.sysdig.com/en/sysdig-secure/posture_controls/#navigate-posture-controls-list){: external}.
+From there, you can access your policies and posture controls.
 
 ## Control parameter scope
 {: #parameter-scope}

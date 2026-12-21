@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-21"
 
 
 keywords: getting help, support, support case, IBM Cloud, workload protection
@@ -67,7 +67,7 @@ You can [create](/docs/support?topic=support-open-case&interface=ui){: external}
 You must have the **Administrator** role to configure support account access and to grant or revoke temporary access for support engineers.
 {: note}
 
-To access these settings, open your instance of {{site.data.keyword.sysdigsecure_short}} in the {{site.data.keyword.cloud_notm}} console and click **Open dashboard**. For more information, see [Review Privacy Settings](https://docs.sysdig.com/en/administration/privacy-settings/#review-privacy-settings){: external}.
+To access these settings, open your instance of {{site.data.keyword.sysdigsecure_short}} in the {{site.data.keyword.cloud_notm}} console and click **Open dashboard**.
 
 The following privacy settings are available. When you open a support case, {{site.data.keyword.cloud_notm}} support can ask you to enable specific settings to help diagnose and resolve your issue.
 
@@ -77,10 +77,10 @@ The following privacy settings are available. When you open a support case, {{si
 Global User Settings apply to all users in your account. As an administrator, you can set these settings on behalf of all users. Users can override their own settings if the global settings are enabled.
 
 Usage Data
-:   Allows the service to send data about the parts of the application that your users access. Enable this setting if {{site.data.keyword.cloud_notm}} support requests usage telemetry to help investigate a problem. For more information, see [Review Privacy Settings](https://docs.sysdig.com/en/administration/privacy-settings/#review-privacy-settings){: external}.
+:   Allows the service to send data about the parts of the application that your users access. Enable this setting if {{site.data.keyword.cloud_notm}} support requests usage telemetry to help investigate a problem.
 
 Crash Reporting
-:   Allows the service to send crash reports. Enable this setting if {{site.data.keyword.cloud_notm}} support requests crash report data to diagnose application errors. For more information, see [Review Privacy Settings](https://docs.sysdig.com/en/administration/privacy-settings/#review-privacy-settings){: external}.
+:   Allows the service to send crash reports. Enable this setting if {{site.data.keyword.cloud_notm}} support requests crash report data to diagnose application errors.
 
 ### Individual User Settings (Service Analytics)
 {: #privacy_individual_user_settings}
@@ -96,9 +96,9 @@ Crash Reporting
 ### {{site.data.keyword.cloud_notm}} Support Account setting
 {: #privacy_support_account}
 
-Allows {{site.data.keyword.IBM_notm}} to access your data by using a support account in your environment. When this setting is enabled, an account named **{{site.data.keyword.cloud_notm}} Support** is added to the default team with View Only role. You can manage or remove this account at any time. Enable this setting when {{site.data.keyword.cloud_notm}} support needs persistent read-only access to your environment to investigate a support case. For more information, see [Sysdig Support Account](https://docs.sysdig.com/en/administration/privacy-settings/#sysdig-support-account){: external}.
+Allows {{site.data.keyword.IBM_notm}} to access your data by using a support account in your environment. When this setting is enabled, an account named **{{site.data.keyword.cloud_notm}} Support** is added to the default team with View Only role. You can manage or remove this account at any time. Enable this setting when {{site.data.keyword.cloud_notm}} support needs persistent read-only access to your environment to investigate a support case.
 
 ### Allow User Temporary Access setting
 {: #privacy_temp_access}
 
-Allows {{site.data.keyword.cloud_notm}} support engineers to access your data for a fixed duration of up to 30 days. Access ends automatically when the duration expires. Enable this setting when {{site.data.keyword.cloud_notm}} support requests temporary elevated access to reproduce or investigate a time-sensitive issue. For more information, see [Allow User Temporary Access](https://docs.sysdig.com/en/administration/privacy-settings/#allow-user-temporary-access){: external}.
+Allows {{site.data.keyword.cloud_notm}} support engineers to access your data for a fixed duration of up to 30 days. Access ends automatically when the duration expires. Enable this setting when {{site.data.keyword.cloud_notm}} support requests temporary elevated access to reproduce or investigate a time-sensitive issue.

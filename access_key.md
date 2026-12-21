@@ -2,7 +2,7 @@
 
 copyright:
   years:  2023, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-21"
 
 keywords:
 
@@ -30,9 +30,9 @@ To manage access keys by using the console, complete the following steps:
 1. In the [{{site.data.keyword.cloud_notm}} console](https://cloud.ibm.com){: external}, click the **Navigation Menu** icon ![Navigation Menu icon](../icons/icon_hamburger.svg) **> Security > Compliance**.
 2. Click the name of your {{site.data.keyword.sysdigsecure_short}} instance.
 3. From the **Actions** menu, select **Manage key**.
-4. Click **your dashboard** to view, create, disable, enable, or delete access keys. 
+4. Click **your dashboard** to view, create, disable, enable, or delete access keys.
 
-You can also hide the access key from non-administrators. For more information, go to [Non-admin users](https://docs.sysdig.com/en/administration/agent_access_key/#non-admin-users){: external}.
+You can also hide the access key from non-administrators.
 {: tip}
 
 ## Getting the access key by using the CLI
@@ -94,7 +94,7 @@ If the access key is compromised or you have a policy to renew it after a number
 
 To create a new access key for an {{site.data.keyword.sysdigsecure_short}} instance, complete the following steps:
 
-1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI. For more information, see [Retrieve the Sysdig API token](https://docs.sysdig.com/en/administration/retrieve-the-sysdig-api-token/){: external}.
+1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI.
 
 2. Issue a curl POST request against the endpoint to generate a new access key:
 
@@ -141,7 +141,7 @@ To create a new access key for an {{site.data.keyword.sysdigsecure_short}} insta
 
 To disable an existing access key for an {{site.data.keyword.sysdigsecure_short}} instance, complete the following steps:
 
-1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI. For more information, see [Retrieve the Sysdig API token](https://docs.sysdig.com/en/administration/retrieve-the-sysdig-api-token/){: external}.
+1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI.
 
 2. Issue a curl POST request against the endpoint to disable the access key:
 
@@ -191,7 +191,7 @@ To disable an existing access key for an {{site.data.keyword.sysdigsecure_short}
 
 To enable an existing access key for an {{site.data.keyword.sysdigsecure_short}} instance, complete the following steps:
 
-1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI. For more information, see [Retrieve the Sysdig API token](https://docs.sysdig.com/en/administration/retrieve-the-sysdig-api-token/){: external}.
+1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI.
 
 2. Issue a curl POST request against the endpoint to enable the access key:
 
@@ -216,7 +216,7 @@ After you enable the access key, you must manually restart the agents because an
 
 To view all of the access keys for an {{site.data.keyword.sysdigsecure_short}} instance, complete the following steps:
 
-1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI. For more information, see [Retrieve the Sysdig API token](https://docs.sysdig.com/en/administration/retrieve-the-sysdig-api-token/){: external}.
+1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI.
 
 2. Issue a curl GET request against the regional endpoint to view the access keys:
 
@@ -266,7 +266,7 @@ To view all of the access keys for an {{site.data.keyword.sysdigsecure_short}} i
 
 To delete an access key for an {{site.data.keyword.sysdigsecure_short}} instance, complete the following steps:
 
-1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI. For more information, see [Retrieve the Sysdig API token](https://docs.sysdig.com/en/administration/retrieve-the-sysdig-api-token/){: external}.
+1. Copy the API token from the {{site.data.keyword.sysdigsecure_short}} UI.
 
 2. Issue a curl `DELETE` request against the regional endpoint to delete the access key:
 
