@@ -2,7 +2,7 @@
 
 copyright:
   years:  2023, 2026
-lastupdated: "2026-12-04"
+lastupdated: "2026-12-21"
 
 keywords: release notes, IBM Cloud, workload protection updates, cloud security, Sysdig Secure enhancements
 
@@ -57,8 +57,6 @@ Supply Chain Findings for license and end-of-life risk (Technical Preview)
 
     License findings currently cover Python, JavaScript, and RPM packages. License findings require Sysdig CLI Scanner v1.30.0, Cluster Shield v1.26.0, Host Shield v14.8.0, or later. Earlier versions do not report licenses.
 
-    For more information, see [Supply Chain Findings](https://docs.sysdig.com/en/sysdig-secure/supply-chain-findings/){: external} and [License classification](https://docs.sysdig.com/en/sysdig-secure/license-classification/){: external}.
-
 ## September 2026
 {: #workload-protection-sep26}
 
@@ -89,8 +87,6 @@ Standalone binary scanning
 
     Standalone binary scanning is enabled by default in Sysdig CLI Scanner v1.30.0 or later. Use v1.30.1 or later to avoid false positive vulnerabilities on Python interpreters and shared libraries. Support for other scanners follows in later releases. After you upgrade, finding counts can increase on assets that previously showed none, and assets that passed a policy can start to fail it, including in pipeline gates and the admission controller. Some binaries are identified without any associated vulnerabilities. This feature does not decompile binaries or detect malware.
 
-    For more information, see [Standalone binary scanning](https://docs.sysdig.com/en/sysdig-secure/standalone-binary-scanning/){: external} and [Binary Allow List and Binary Deny List rules](https://docs.sysdig.com/en/sysdig-secure/policies/vulnerability_policies/rules/#binary-allow-list){: external}.
-
 ## July 2026
 {: #workload-protection-jul26}
 
@@ -116,8 +112,6 @@ Software Lifecycle and End-of-Life Visibility for OS and Go Runtime
     A new **Component Lifecycle** rule type is available in Rule Bundles. Use it to fail a policy evaluation when a component is past EOL or within 90 days of it. To enforce both conditions, add two Component Lifecycle rules to the same bundle.
 
     Evaluating Component Lifecycle rules in the CLI requires Sysdig CLI Scanner v1.27.1 or later. Earlier versions ignore the rule during policy evaluation.
-
-    For more information, see [VM lifecycle visibility](https://docs.sysdig.com/en/sysdig-secure/vm-lifecycle-visibility/){: external}.
 
 ## April 2026
 {: #workload-protection-apr26}
@@ -208,7 +202,7 @@ Image Signature Validation for Admission Control of Kubernetes Workloads
 {: release-note}
 
 Resource Group ID is now supported to scope in zones
-:   You can now scope your {{site.data.keyword.cloud_notm}} zones with resource group IDs in {{site.data.keyword.sysdigsecure_short}}. Learn more about setting scope in [Zones](https://docs.sysdig.com/en/sysdig-secure/zones/){: external}.
+:   You can now scope your {{site.data.keyword.cloud_notm}} zones with resource group IDs in {{site.data.keyword.sysdigsecure_short}}.
 
 ## August 2025
 {: #workload-protection-aug25}
@@ -231,7 +225,7 @@ Now Generally Available: Admission Controller
 :   {{site.data.keyword.sysdigsecure_short}} now provides a new Admission Controller, delivering powerful deploy-time security enforcement across Kubernetes environments. You can use Admission Controller to integrate Kubernetes Security Posture Management (KSPM) and Vulnerability Management (VM) into your deployment workflows. Admission Controller enables a shift-left approach by preventing risky configurations and vulnerable images from reaching production. The Admission Controller has the following features:
 
     * Deploy-time image scanning. Admission Controller integrates with scan policies to evaluate images at deployment time, blocking workloads that use images with CVEs, misconfigurations, or policy violations. Workloads are rejected before scheduling to a node, eliminating unnecessary risk.
-    * Kubernetes audit logging. This feature enables Audit Detections to record API-level admission decisions, including who attempted deployments, when, and why actions were allowed or blocked. This provides a complete audit trail for security investigations and policy tuning. See also: [Kubernetes Audit Logging](https://docs.sysdig.com/en/sysdig-secure/classic-audit-logging/){: external}.
+    * Kubernetes audit logging. This feature enables Audit Detections to record API-level admission decisions, including who attempted deployments, when, and why actions were allowed or blocked. This provides a complete audit trail for security investigations and policy tuning.
     * Kubernetes posture enforcement. This feature applies posture policies to define best practices, such as preventing privileged containers, enforcing non-root users, or applying resource limits. The Admission Controller evaluates these policies during admission and blocks non-compliant deployments. You can assign different policies per zone to account for environment-specific constraints (for example, staging versus production).
 
 
@@ -445,7 +439,7 @@ Better ownership and remediation details are included now by differentiating the
 {: #workload-protection-apr1624}
 {: release-note}
 
-{{site.data.keyword.sysdigsecure_short}} announces support for [Risks](https://docs.sysdig.com/en/sysdig-secure/risks/){: external}, a module that consolidates all findings from your multi-cloud environment and includes an attack path analysis to help you prioritize the major detected risks.
+{{site.data.keyword.sysdigsecure_short}} announces support for **Risks**, a module that consolidates all findings from your multi-cloud environment and includes an attack path analysis to help you prioritize the major detected risks.
 
 ### 29 April 2024
 {: #workload-protection-apr2924}
@@ -466,7 +460,7 @@ Better ownership and remediation details are included now by differentiating the
 {: #workload-protection-feb2024}
 {: release-note}
 
-{{site.data.keyword.sysdigsecure_short}} announces support for [Inventory](https://docs.sysdig.com/en/docs/sysdig-secure/inventory/){: external}, a detailed view of all your resources across your multi-cloud environments (AWS, Azure and Google Public Cloud), Kubernetes environments (such as IKS, ROKS, or any other Kubernetes platform) as well as your container images.
+{{site.data.keyword.sysdigsecure_short}} announces support for **Inventory**, a detailed view of all your resources across your multi-cloud environments (AWS, Azure and Google Public Cloud), Kubernetes environments (such as IKS, ROKS, or any other Kubernetes platform) as well as your container images.
 
 ## January 2024
 {: #workload-protection-jan24}
@@ -479,7 +473,7 @@ Deprecation of Sysdig Secure + Monitor plan in IBM Cloud Monitoring
 : As of 18 January 2024, the Graduated Tier - Sysdig Secure + Monitor plan in IBM Cloud Monitoring is deprecated. For current {{site.data.keyword.sysdigsecure_short}} users, there is no change to functionality. However, if you are currently working with the Sysdig Secure through IBM Cloud Monitoring, you must move to a {{site.data.keyword.sysdigsecure_short}} based plan by the 18 August 2024 to maintain the same functionality. For more information about the transition see [the frequently asked questions](/docs/monitoring?topic=monitoring-faq#faq_4).
 
 Deprecation of version 1 of the scanning engine
-:   As of 18 January 2024, Version 1 of the scanning engine in {{site.data.keyword.sysdigsecure_short}} is deprecated. The functionality is replaced by a new scanning engine with better performance and more capabilities. Any new instances that are created starting today are automically configured to use the new engine. If you are currently working with an existing instance, you must migrate to the new engine by 18 January, 2025. When you migrate, you must also move from the legacy node-analyzer to the new one. In some cases, uninstalling and reinstalling by using Helm is the simplest approach. If you are working with a pipeline or registry scanning, you will need to start using the new scanning components. [Learn more about scanning engines](https://docs.sysdig.com/en/docs/sysdig-secure/scanning/new-scanning-engine/){: external}.
+:   As of 18 January 2024, Version 1 of the scanning engine in {{site.data.keyword.sysdigsecure_short}} is deprecated. The functionality is replaced by a new scanning engine with better performance and more capabilities. Any new instances that are created starting today are automically configured to use the new engine. If you are currently working with an existing instance, you must migrate to the new engine by 18 January, 2025. When you migrate, you must also move from the legacy node-analyzer to the new one. In some cases, uninstalling and reinstalling by using Helm is the simplest approach. If you are working with a pipeline or registry scanning, you will need to start using the new scanning components.
 
 ## September 2023
 {: #workload-protection-sep23}

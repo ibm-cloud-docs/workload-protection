@@ -2,7 +2,7 @@
 
 copyright:
   years:  2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-21"
 
 keywords: PowerVS agent, IBM Cloud, Linux AIX agent, Sysdig agent, data reporting, workload protection, troubleshooting
 
@@ -107,15 +107,13 @@ The AIX agent supports only posture management (CIS AIX Benchmark). Vulnerabilit
 
 AIX agent verification is different because {{site.data.keyword.sysdigsecure_short}} supports only posture management for AIX hosts.
 
-{{site.data.content.sysdig-doc}}
-
 After you deploy the AIX agent, complete the following steps:
 
-1. Verify that your AIX host appears in the inventory. For more information, see [Inventory](https://docs.sysdig.com/en/docs/sysdig-secure/inventory/){: external} in the Sysdig documentation.
+1. Verify that your AIX host appears in the inventory.
 
-2. Apply the corresponding CIS AIX Benchmark policy. The {{site.data.keyword.sysdigsecure_short}} agent evaluates your AIX host only after you apply the policy. For more information about associating a policy with a zone, see [Managing posture policies](https://docs.sysdig.com/en/sysdig-secure/manage_posture_policies/){: external} in the Sysdig documentation.
+2. Apply the corresponding CIS AIX Benchmark policy. The {{site.data.keyword.sysdigsecure_short}} agent evaluates your AIX host only after you apply the policy.
 
-3. View the posture results after the agent completes its first evaluation cycle, which typically takes a few minutes. For more information, see [Compliance](https://docs.sysdig.com/en/docs/sysdig-secure/posture/compliance/){: external} in the Sysdig documentation.
+3. View the posture results after the agent completes its first evaluation cycle, which typically takes a few minutes.
 
 If your AIX host does not appear in the inventory or posture results are not visible after applying a policy, review the [troubleshooting steps for AIX on {{site.data.keyword.powerSys_notm}}](#AIX-powervs).
 

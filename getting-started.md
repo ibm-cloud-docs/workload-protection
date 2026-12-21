@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-21"
 
 keywords: compliance scanning, security, vulnerability scanning, threat detection
 
@@ -28,9 +28,6 @@ Establish a security foundation for hybrid multicloud and on-premises environmen
 
 {{site.data.keyword.sysdigsecure_full}} provides cloud-native application protection platform (CNAPP) capabilities that you can use to assess risk, prioritize vulnerabilities, detect threats, and consistently manage security and compliance across the application lifecycle.
 
-{{site.data.keyword.sysdigsecure_short}} uses functionality from Sysdig Secure. This content includes links to [Sysdig Secure documentation](https://docs.sysdig.com/en/docs/sysdig-secure/){: external} throughout this content because that information also applies to {{site.data.keyword.sysdigsecure_short}}.
-{: note}
-
 ## Before you begin
 {: #prereqs}
 
@@ -53,7 +50,7 @@ Complete the following steps:
 3. Select the location and plan.
 4. (Optional) CSPM is enabled by default. With this enabled, {{site.data.keyword.sysdigsecure_short}} scans your {{site.data.keyword.cloud_notm}} account and resources for compliance. You can disable CSPM if you do not want to scan your account for compliance.
 
-    Are you interested in securing multiple cloud accounts in addition to {{site.data.keyword.cloud_notm}}? {{site.data.keyword.sysdigsecure_short}} supports multiple cloud providers, like AWS and Azure. See [Connect cloud accounts](https://docs.sysdig.com/en/sysdig-secure/connect-cloud-accounts/){: external} for more information.
+    {{site.data.keyword.sysdigsecure_short}} also supports multiple cloud providers, such as AWS and Azure, in addition to {{site.data.keyword.cloud_notm}}.
     {: tip}
 
 5. Click **Create**.
@@ -86,13 +83,13 @@ After you add an agent, you can view, manage, and analyze data through the {{sit
 After you add an agent, you can secure your environment by completing the following tasks:
 
 Integrate scanning into your CI/CD Pipeline
-:   You can integrate scanning into your CI/CD Pipeline to analyze images that are available on the CI/CD worker nodes. For more information, see [Integrate scanning into your CI/CD Pipeline](https://docs.sysdig.com/en/docs/sysdig-secure/vulnerabilities/pipeline/){: external}.
+:   You can integrate scanning into your CI/CD Pipeline to analyze images that are available on the CI/CD worker nodes.
 
 Configure a notification channel
-:   You can configure a notification channel to get notified about events, anomalies, or security incidents that require attention. For more information, see [Manage notification channels](https://docs.sysdig.com/en/administration/set-up-notification-channels/#supported-notification-channels){: external}.
+:   You can configure a notification channel to get notified about events, anomalies, or security incidents that require attention.
 
 Configure a rule
-:   Rules are fundamental building blocks that you can use to create your security policies. A rule is any type of activity that an organization would want to detect in its environment. For more information, see [Managing rules](https://docs.sysdig.com/en/sysdig-secure/manage_threat_detection_rules/){: external}.
+:   Rules are fundamental building blocks that you can use to create your security policies. A rule is any type of activity that an organization would want to detect in its environment.
 
 Review your compliance results
-:   The compliance module relies on persisting the resources in an inventory. This enhanced resource visibility and full-context prioritization drives remediation and resolution of violations. For more information, see [Review your Compliance results](https://docs.sysdig.com/en/docs/sysdig-secure/posture/compliance/){: external}.
+:   The compliance module relies on persisting the resources in an inventory. This enhanced resource visibility and full-context prioritization drives remediation and resolution of violations.

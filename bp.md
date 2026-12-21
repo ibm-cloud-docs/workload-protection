@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-04"
+lastupdated: "2026-12-21"
 
 keywords: IBM Cloud best practices, cloud security, CSPM, compliance, Sysdig Secure, workload protection
 
@@ -38,20 +38,20 @@ By default, CSPM scans run on a scheduled cycle. Near real-time CSPM reduces the
 
 {{site.data.keyword.sysdigsecure_short}} provides built-in compliance frameworks such as {{site.data.keyword.framework-fs_full}}, DORA, CIS {{site.data.keyword.cloud_notm}} Foundations Benchmark, and PCI standards. Use these frameworks to assess your compliance posture against industry standards, identify gaps in your security controls, generate compliance reports for audits, and track remediation progress over time.
 
-Start with [predefined policies](/docs/workload-protection?topic=workload-protection-posture-policies-services#predefined-policies) and apply them to appropriate zones. These policies are regularly updated with new parameters and checks. If predefined policies do not meet your requirements, [create custom policies](https://docs.sysdig.com/en/sysdig-secure/manage_posture_policies/#create-a-custom-policy){: external} based on existing or customized controls. Keep policies in draft state while designing and configuring them to avoid affecting running compliance scans. Policies are not run in your environment until they are published.
+Start with [predefined policies](/docs/workload-protection?topic=workload-protection-posture-policies-services#predefined-policies) and apply them to appropriate zones. These policies are regularly updated with new parameters and checks. If predefined policies do not meet your requirements, create custom policies based on existing or customized controls. Keep policies in draft state while designing and configuring them to avoid affecting running compliance scans. Policies are not run in your environment until they are published.
 
 ### Review and prioritize remediation
 {: #bp-cspm-remediation}
 
-After the first completed scan, review posture results from **Attack Surface > Compliance Findings**. Not all compliance violations carry the same risk. Focus your remediation efforts by severity, so critical and high-severity findings are addressed first. For more information, see [Findings](https://docs.sysdig.com/en/sysdig-secure/compliance-findings/){: external}.
+After the first completed scan, review posture results from **Attack Surface > Compliance Findings**. Not all compliance violations carry the same risk. Focus your remediation efforts by severity, so critical and high-severity findings are addressed first.
 
-Use the [**Inventory**](https://docs.sysdig.com/en/docs/sysdig-secure/inventory/){: external} to review all connected {{site.data.keyword.cloud_notm}} resources and use feature filters to narrow down to your most prevalent and at-risk resources.
+Use **Inventory** to review all connected {{site.data.keyword.cloud_notm}} resources and use feature filters to narrow down to your most prevalent and at-risk resources.
 {: tip}
 
 ## View and schedule reports
 {: #bp-cspm-reports}
 
-Built in with {{site.data.keyword.sysdigsecure_short}} is a highly scalable and powerful reporting platform. With it, you can create and schedule reports with significant volumes of data for audit purposes. For more information, go to [Reporting](https://docs.sysdig.com/en/docs/sysdig-secure/reporting/){: external}.
+Built in with {{site.data.keyword.sysdigsecure_short}} is a highly scalable and powerful reporting platform. With it, you can create and schedule reports with significant volumes of data for audit purposes.
 
 ## Working with agents
 {: #bp-agents}
@@ -109,7 +109,7 @@ Access keys
 ### Keep agents updated
 {: #bp-agents-maintain}
 
-Regularly update agents to the latest version to benefit from new features, bug fixes, and security patches. Monitor the [Agent release notes](https://docs.sysdig.com/en/sysdig-agent-release-notes.html){: external} for updates.
+Regularly update agents to the latest version to benefit from new features, bug fixes, and security patches.
 
 ### Share an agent with {{site.data.keyword.mon_short}}
 {: #bp-agents-sharing}
@@ -124,7 +124,7 @@ Zones and policies are fundamental to organizing your compliance monitoring and 
 ### Organize resources with zones
 {: #bp-zones-organize}
 
-By default, {{site.data.keyword.sysdigsecure_short}} creates a zone called **Entire Infrastructure** for all connected resources. [Create custom zones](https://docs.sysdig.com/en/sysdig-secure/zones/#create-and-configure-a-zone){: external} to organize resources logically for compliance assessments based on business unit, geographic location, compliance requirements, and more.
+By default, {{site.data.keyword.sysdigsecure_short}} creates a zone called **Entire Infrastructure** for all connected resources. Create custom zones to organize resources logically for compliance assessments based on business unit, geographic location, compliance requirements, and more.
 
 ### Handle context-based restrictions
 {: #bp-zones-cbr}

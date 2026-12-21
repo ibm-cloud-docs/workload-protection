@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-21"
 
 keywords: IBM Cloud workload protection FAQ, security FAQ, CSPM, agent installation, compliance, pricing, context-based restrictions, CBR
 
@@ -133,7 +133,7 @@ For detailed deployment instructions specific to your environment, go to the age
 {: #faq-agent-updates}
 {: faq}
 
-{{site.data.keyword.IBM_notm}} provides regular updates to the agent image with new features, defect fixes, and security fixes, and documents changes in the agent release notes. You are responsible for updating the agent in your environment to keep it current as new versions are made available. You can track the new features and enhancements with these [release notes](https://docs.sysdig.com/en/release-notes/saas-sysdig-monitor-release-notes/).
+{{site.data.keyword.IBM_notm}} provides regular updates to the agent image with new features, defect fixes, and security fixes, and documents changes in the agent release notes. You are responsible for updating the agent in your environment to keep it current as new versions are made available.
 
 ## Which {{site.data.keyword.cloud_notm}} services can I scan for compliance issues?
 {: #faq-cspm-supported-services}
@@ -238,7 +238,7 @@ Vulnerability management policies
 Posture policies
 :   Evaluate compliance against security benchmarks and regulatory frameworks such as CIS benchmarks, PCI DSS, NIST, and {{site.data.keyword.framework-fs_full}}. These policies scan your cloud resources and workload configurations for compliance violations.
 
-You can view and apply these policies from {{site.data.keyword.sysdigsecure_short}} under **Policies**. For more information about policy types and how to use them, go to [Policies](https://docs.sysdig.com/en/docs/sysdig-secure/policies/){: external} in the Sysdig documentation. For {{site.data.keyword.cloud_notm}}-specific posture policies, go to [Posture policies](https://docs.sysdig.com/en/sysdig-secure/posture-policies/){: external}.
+You can view and apply these policies from {{site.data.keyword.sysdigsecure_short}} under **Policies**.
 
 ## Do context-based restrictions affect {{site.data.keyword.sysdigsecure_short}} agent connectivity?
 {: #faq-cbr-agents}
@@ -298,4 +298,4 @@ Activity Monitoring
 Integration
 :   Forward security events to third-party SIEM platforms like Splunk, Elastic Stack, QRadar, and ArcSight for centralized security analysis.
 
-For detailed configuration and usage of these features, go to the [Sysdig Secure documentation](https://docs.sysdig.com/en/docs/sysdig-secure/). For IBM Cloud-specific setup and integration, go to the [{{site.data.keyword.sysdigsecure_short}} documentation](/docs/workload-protection).
+For {{site.data.keyword.cloud_notm}}-specific setup and integration, go to the [{{site.data.keyword.sysdigsecure_short}} documentation](/docs/workload-protection).

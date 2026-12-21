@@ -2,7 +2,7 @@
 
 copyright:
   years:  2023, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-21"
 
 keywords: IBM Cloud Framework for Financial Services, financial services policy, change log, posture controls, workload protection
 
@@ -20,7 +20,7 @@ Review the change log for the {{site.data.keyword.cloud_notm}} Framework for Fin
 
 The change log lists changes that were made, ordered by the version number.
 
-When controls are edited, removed from, or added to this policy in a way that is not compatible with the current version, a new minor version is released. To take advantage of the changes in a new version, [link the new policy to your zone](https://docs.sysdig.com/en/sysdig-secure/manage_posture_policies/#link-the-policy-to-a-zone){: external}.
+When controls are edited, removed from, or added to this policy in a way that is not compatible with the current version, a new minor version is released. To take advantage of the changes in a new version, link the new policy to your zone.
 
 ## Version 2.0 v3.0
 {: #version-2-v3}
